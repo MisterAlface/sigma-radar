@@ -565,7 +565,6 @@ main .wrap{gap:28px;padding-top:28px}
     <nav class="topnav" aria-label="Seções">
     <a class="tab" id="tab-capturas" href="#capturas" aria-current="page">Capturas</a>
     <a class="tab" id="tab-jogadores" href="#jogadores">Jogadores</a>
-    <a class="tab" id="tab-doacoes" href="#doacoes"><svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Doações</a>
     <a class="tab" id="tab-diamantes" href="#diamantes"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor" opacity=".9"/><path d="M2 9h20M9 3l3 18 3-18" stroke="#070B14" stroke-width="1.2" fill="none" opacity=".55"/></svg>Diamantes</a>
     <a class="tab" id="tab-referencias" href="#referencias"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#071014" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Referências</a>
     <a class="tab" id="tab-marbles" href="/marbles"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--gold)"><circle cx="12" cy="12" r="8" fill="currentColor" opacity=".9"/><circle cx="9.5" cy="9.5" r="2.4" fill="#fff" opacity=".55"/></svg>Marbles</a>
@@ -1145,10 +1144,10 @@ function route(){
   const view=hv==="referencias"?"referencias":hv==="diamantes"?"diamantes":hv==="doacoes"?"doacoes":hv==="jogadores"?"jogadores":"capturas";
   for(const v of ["capturas","jogadores","doacoes","diamantes","referencias"]){
     $("view-"+v).hidden=v!==view;
-    const tab=$("tab-"+v); if(v===view) tab.setAttribute("aria-current","page"); else tab.removeAttribute("aria-current");
+    const tab=$("tab-"+v); if(tab){ if(v===view) tab.setAttribute("aria-current","page"); else tab.removeAttribute("aria-current"); }
   }
   if(view==="doacoes"){ loadDonors(); }
-  if(view==="diamantes"){ dmOpen(); }
+  if(view==="diamantes"){ dmOpen(); } dmPresencaOn(view==="diamantes");
   if(view==="jogadores"){ drawPlayers(); }
   if(view==="referencias"){ loadRefs(); }
   const m=h.match(/^p-(\d+)$/);
@@ -1400,6 +1399,11 @@ function dmReset(){
   $("dm-pix").hidden=true;$("dm-pix").innerHTML="";$("dm-track").innerHTML="";$("dm-logw").hidden=true;$("dm-live").hidden=true;
   $("dm-form").hidden=false;$("dm-info").hidden=false;dmLoad();
 }
+const DM_SID=(()=>{try{let x=sessionStorage.getItem("dm_sid");if(!x){x=Math.random().toString(36).slice(2)+Date.now().toString(36);sessionStorage.setItem("dm_sid",x);}return x;}catch(_){return Math.random().toString(36).slice(2)+Date.now().toString(36);}})();
+let dmPing=null;
+function dmPresenca(){if(document.visibilityState!=="visible"||$("view-diamantes").hidden)return;try{fetch("/api/diamantes/presenca",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sid:DM_SID,pedido:!!DM.p}),keepalive:true}).catch(()=>{});}catch(_){}}
+function dmPresencaOn(on){clearInterval(dmPing);dmPing=null;if(on){dmPresenca();dmPing=setInterval(dmPresenca,15000);}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")dmPresenca();});
 let dmLoaded=false;
 function dmOpen(){
   if(!dmLoaded){dmLoaded=true;dmLoad();try{const s=JSON.parse(localStorage.getItem("dm_pedido")||"null");if(s&&s.id&&s.t){DM.tok=s.t;DM.p={id:s.id};dmPoll();}}catch(_){}}

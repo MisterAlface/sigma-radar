@@ -100,6 +100,14 @@ export function createDiamantes({ mp, publicUrl = "", botKey = "", payerEmail = 
   // limpa pedidos velhos da memória
   setInterval(() => { const lim = Date.now() - 4 * 86400000; for (const [id, p] of pedidos) if (Date.parse(p.criado) < lim) { pedidos.delete(id); porPagamento.delete(p.pagamento); } }, 3600000).unref();
 
+  // quem está com a aba Diamantes aberta agora (id aleatório do navegador, sem dados pessoais)
+  const presenca = new Map();
+  function visitantes() {
+    const lim = Date.now() - 45000; let agora = 0, comPedido = 0;
+    for (const [k, v] of presenca) { if (v.em < lim) { presenca.delete(k); continue; } agora++; if (v.pedido) comPedido++; }
+    return { agora, comPedido };
+  }
+
   // limite por IP: 5 pedidos a cada 10 min
   const hits = new Map();
   const limitado = (ip) => { const now = Date.now(); const a = (hits.get(ip) || []).filter((t) => now - t < 600000); a.push(now); hits.set(ip, a); return a.length > 5; };
@@ -111,6 +119,12 @@ export function createDiamantes({ mp, publicUrl = "", botKey = "", payerEmail = 
   router.get("/api/diamantes/info", (req, res) => {
     res.set("Cache-Control", "no-store");
     res.json({ ...situacao(), faixas: faixas.slice().reverse(), max: QTD_MAX, whatsapp });
+  });
+
+  router.post("/api/diamantes/presenca", json, (req, res) => {
+    const sid = String(req.body?.sid || "");
+    if (/^[\w-]{8,40}$/.test(sid) && (presenca.has(sid) || presenca.size < 5000)) presenca.set(sid, { em: Date.now(), pedido: req.body?.pedido === true });
+    res.status(204).end();
   });
 
   router.get("/api/diamantes/preco", (req, res) => {
@@ -196,7 +210,7 @@ export function createDiamantes({ mp, publicUrl = "", botKey = "", payerEmail = 
     res.set("Cache-Control", "no-store");
     const pagos = [...pedidos.values()].filter((p) => p.status === "pago" && p.entrega?.etapa !== "entregue")
       .map((p) => ({ id: p.id, pagamento: p.pagamento, nick: p.nick, qtd: p.qtd, total: p.total, whatsapp: p.whatsapp, pagoEm: p.pagoEm, etapa: p.entrega?.etapa || null }));
-    res.json({ pagos });
+    res.json({ pagos, visitantes: visitantes() });
   });
 
   return { router, registrarPagamento, sincronizar, situacao };
