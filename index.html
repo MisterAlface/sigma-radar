@@ -173,6 +173,45 @@ td:first-child{font-family:var(--f-body);font-weight:500}
 .tab[aria-current="page"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
 .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .tab .heart{width:14px;height:14px;color:var(--gold)}
+/* diamantes (venda pelo site) */
+.don.dm .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.dm .box{align-content:start}
+@media (max-width:860px){.don.dm .wrap{grid-template-columns:1fr}}
+.dm-qtd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dm-price{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.dm-price b{font-family:var(--f-display);font-size:26px;color:var(--gold-2)}
+.dm-price span{color:var(--muted);font-size:13px}
+.dm-sug{font-size:13px;color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:8px 12px;cursor:pointer;border:0;text-align:left;font:inherit}
+.dm-tab{width:100%;border-collapse:collapse;font-size:14px}.dm-tab td{padding:7px 4px;border-top:1px solid var(--line)}.dm-tab td:last-child{text-align:right;font-family:var(--f-mono);color:var(--gold-2)}
+.dm-steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.dm-step{display:grid;grid-template-columns:34px 1fr;gap:12px;position:relative;padding-bottom:18px}
+.dm-step:not(:last-child)::before{content:"";position:absolute;left:16px;top:32px;bottom:2px;width:2px;background:var(--line)}
+.dm-step.ok:not(:last-child)::before{background:var(--accent)}
+.dm-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--bg);font-weight:700;font-size:15px;color:var(--muted)}
+.dm-step.ok .dm-ic{border-color:var(--accent);background:var(--accent);color:#06201c}
+.dm-step.now .dm-ic{border-color:var(--gold);color:var(--gold-2);box-shadow:0 0 0 4px var(--gold-soft);animation:dmPulse 1.6s ease-in-out infinite}
+.dm-step.bad .dm-ic{border-color:#d2453b;color:#d2453b}
+@keyframes dmPulse{50%{box-shadow:0 0 0 8px transparent}}
+@media (prefers-reduced-motion:reduce){.dm-step.now .dm-ic{animation:none}}
+.dm-st>b{display:block;font-size:15px;margin-top:6px}
+.dm-step.todo .dm-st>b{color:var(--muted);font-weight:500}
+.dm-live[hidden],.dm-closed[hidden]{display:none}
+.dm-st p{font-size:14px;margin:4px 0 0}
+.dm-todo{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);font-size:14px;color:var(--fg)}
+.dm-todo.wait{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.dm-todo .lbl{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.dm-todo.wait .lbl{color:var(--accent)}
+.dm-clock{font-family:var(--f-mono);font-size:22px;color:var(--gold-2);display:block;margin-top:6px}
+.dm-log{display:grid;gap:4px;font-size:13px;color:var(--muted);max-height:180px;overflow:auto}
+.dm-log span b{color:var(--fg);font-family:var(--f-mono);font-weight:500;margin-right:6px}
+.dm-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dm-live{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--accent);font-family:var(--f-mono);letter-spacing:.08em}
+.dm-live i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:dmPulse 1.6s infinite}
+.dm-closed{padding:14px;border-radius:12px;background:var(--bg);border:1px dashed var(--line);color:var(--muted);font-size:14px}
+.dm-done{display:grid;gap:8px;justify-items:center;text-align:center;padding:8px 0}
+.dm-garantia{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);color:var(--fg)!important;text-align:left}
+.dm-garantia b{color:var(--accent)}
+.dm-done>b{font-family:var(--f-display);font-size:22px;color:var(--gold-2)}
 /* doações */
 .don .wrap{padding-block:26px 48px;display:grid;gap:22px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
 @media (max-width:860px){.don .wrap{grid-template-columns:1fr}}
@@ -527,6 +566,7 @@ main .wrap{gap:28px;padding-top:28px}
     <a class="tab" id="tab-capturas" href="#capturas" aria-current="page">Capturas</a>
     <a class="tab" id="tab-jogadores" href="#jogadores">Jogadores</a>
     <a class="tab" id="tab-doacoes" href="#doacoes"><svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Doações</a>
+    <a class="tab" id="tab-diamantes" href="#diamantes"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><path d="M6 3h12l4 6-10 12L2 9z" fill="currentColor" opacity=".9"/><path d="M2 9h20M9 3l3 18 3-18" stroke="#070B14" stroke-width="1.2" fill="none" opacity=".55"/></svg>Diamantes</a>
     <a class="tab" id="tab-referencias" href="#referencias"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#071014" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Referências</a>
     <a class="tab" id="tab-marbles" href="/marbles"><svg class="heart" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--gold)"><circle cx="12" cy="12" r="8" fill="currentColor" opacity=".9"/><circle cx="9.5" cy="9.5" r="2.4" fill="#fff" opacity=".55"/></svg>Marbles</a>
     </nav>
@@ -679,6 +719,60 @@ main .wrap{gap:28px;padding-top:28px}
       <div id="podium"></div>
       <ol class="rank" id="ranklist"></ol>
       <div><h3>Últimas doações</h3><div class="recent" id="recent"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="don dm" id="view-diamantes" hidden aria-labelledby="tab-diamantes">
+  <div class="tband tband-solo"><div class="wrap tb-in"><h2>Diamantes</h2><p>Compre diamantes do Poke Sigma com Pix e acompanhe a entrega aqui, passo a passo.</p></div></div>
+  <div class="wrap">
+    <div class="box" id="dm-box">
+      <div style="display:grid;gap:6px">
+        <h2>Comprar diamantes</h2>
+        <p>Informe seu nick e a quantidade, pague o Pix e faça uma oferta no leilão que vamos abrir no Mercado do jogo.</p>
+        <p class="dm-garantia">Entrega feita pelo <b>MisterAlface</b>, direto da conta <b>Alface</b> no Mercado do jogo. Às vezes pode levar um pouco mais que o esperado, mas pode ficar tranquilo: seus diamantes serão entregues.</p>
+      </div>
+      <div class="dm-closed" id="dm-closed" hidden></div>
+      <form id="dm-form" novalidate>
+        <div style="display:grid;gap:14px">
+          <div class="field">
+            <label for="dm-nick">Seu nick no jogo <small>(obrigatório)</small></label>
+            <input id="dm-nick" type="text" required maxlength="24" autocomplete="nickname" placeholder="Ex.: MisterAlface">
+            <small>Confira com atenção: só aceitamos a oferta feita com este nick.</small>
+          </div>
+          <div class="field">
+            <label for="dm-q">Quantidade de diamantes</label>
+            <div class="dm-qtd" role="group" aria-label="Quantidades rápidas">
+              <button type="button" class="amt" data-q="100" aria-pressed="false">100</button>
+              <button type="button" class="amt" data-q="500" aria-pressed="false">500</button>
+              <button type="button" class="amt" data-q="1000" aria-pressed="true">1.000</button>
+              <button type="button" class="amt" data-q="2000" aria-pressed="false">2.000</button>
+            </div>
+            <input id="dm-q" type="number" min="1" step="1" inputmode="numeric" value="1000" aria-label="Outra quantidade">
+          </div>
+          <div class="dm-price" aria-live="polite"><span id="dm-unit">—</span><b id="dm-total">—</b></div>
+          <button type="button" class="dm-sug" id="dm-sug" hidden></button>
+          <div class="field">
+            <label for="dm-zap">WhatsApp <small>(opcional)</small></label>
+            <input id="dm-zap" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(11) 91234-5678">
+            <small>Só para falarmos com você se precisar. Não aparece no site.</small>
+          </div>
+          <p class="err" id="dm-err" role="alert" hidden></p>
+          <button class="btn" id="dm-go" type="submit">Gerar Pix</button>
+        </div>
+      </form>
+      <div class="pix" id="dm-pix" hidden aria-live="polite"></div>
+    </div>
+
+    <div class="box" id="dm-side">
+      <div class="dm-head"><h2>Andamento do pedido</h2><span class="dm-live" id="dm-live" hidden><i></i>AO VIVO</span></div>
+      <div id="dm-track"></div>
+      <div id="dm-logw" hidden><h3 style="margin:0 0 6px;font-size:14px">Atualizações</h3><div class="dm-log" id="dm-log"></div></div>
+      <div id="dm-info">
+        <h3 style="margin:4px 0 8px;font-size:15px">Tabela de preços</h3>
+        <table class="dm-tab" id="dm-tabela"></table>
+        <p style="font-size:13px;margin-top:10px">Vendas todos os dias, das 7h às 23h59. Vendido por MisterAlface, de jogador para jogador.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1048,12 +1142,13 @@ $("rf-dlg").addEventListener("submit",async e=>{
 function route(){
   const h=location.hash.slice(1);
   const hv=h.split("?")[0];
-  const view=hv==="referencias"?"referencias":hv==="doacoes"?"doacoes":hv==="jogadores"?"jogadores":"capturas";
-  for(const v of ["capturas","jogadores","doacoes","referencias"]){
+  const view=hv==="referencias"?"referencias":hv==="diamantes"?"diamantes":hv==="doacoes"?"doacoes":hv==="jogadores"?"jogadores":"capturas";
+  for(const v of ["capturas","jogadores","doacoes","diamantes","referencias"]){
     $("view-"+v).hidden=v!==view;
     const tab=$("tab-"+v); if(v===view) tab.setAttribute("aria-current","page"); else tab.removeAttribute("aria-current");
   }
   if(view==="doacoes"){ loadDonors(); }
+  if(view==="diamantes"){ dmOpen(); }
   if(view==="jogadores"){ drawPlayers(); }
   if(view==="referencias"){ loadRefs(); }
   const m=h.match(/^p-(\d+)$/);
@@ -1180,5 +1275,134 @@ const BANNERS = __BANNERS__;
   document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
   start();
 })();
+// ---------- Diamantes (venda pelo site) ----------
+const DM={info:null,p:null,tok:null,timer:null,tick:null,lastEtapa:null,precoT:null};
+const dmN=n=>Number(n).toLocaleString("pt-BR");
+const dmD=n=>`${dmN(n)} ${Number(n)===1?"diamante":"diamantes"}`;
+const dmHora=iso=>new Date(iso).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+function dmFaixaP(q){const f=(DM.info?.faixas||[]).slice().reverse().find(x=>q>=x.min);return f?f.preco:null;}
+async function dmLoad(){
+  try{const r=await fetch("/api/diamantes/info",{cache:"no-store"});DM.info=await r.json();}catch(_){DM.info={aberto:false,motivo:"As vendas funcionam quando o site está publicado na internet.",faixas:[]};}
+  const f=DM.info.faixas||[];
+  $("dm-tabela").innerHTML=f.map((x,i)=>{const nx=f[i+1];const faixa=nx?(x.min===1?`até ${dmN(nx.min-1)}`:`${dmN(x.min)} a ${dmN(nx.min-1)}`):`${dmN(x.min)} ou mais`;return `<tr><td>${faixa}</td><td>${brl(x.preco)} cada</td></tr>`;}).join("");
+  if(DM.info.max) $("dm-q").max=DM.info.max;
+  dmDrawClosed(); dmPrice();
+}
+function dmDrawClosed(){
+  const busy=!!DM.p; const closed=!DM.info?.aberto;
+  $("dm-closed").hidden=busy||!closed; $("dm-closed").innerHTML=closed?`${esc(DM.info?.motivo||"Vendas indisponíveis agora.")}${DM.info?.whatsapp?` <a href="https://wa.me/${esc(DM.info.whatsapp)}?text=${encodeURIComponent("Vim pelo Radarsigma, gostaria de comprar Diamantes!")}" target="_blank" rel="noopener" style="color:var(--accent)">Falar no WhatsApp</a>`:""}`:"";
+  $("dm-go").disabled=closed;
+}
+function dmPrice(){
+  const q=Math.floor(+$("dm-q").value);
+  document.querySelectorAll("#view-diamantes .amt").forEach(x=>x.setAttribute("aria-pressed",String(+x.dataset.q===q)));
+  const u=dmFaixaP(q);
+  if(!(q>=1)||u==null){$("dm-unit").textContent="Escolha a quantidade";$("dm-total").textContent="—";$("dm-sug").hidden=true;return;}
+  const tot=Math.round(q*u*100)/100;
+  $("dm-unit").textContent=`${dmD(q)} · ${brl(u)} cada`; $("dm-total").textContent=brl(tot);
+  const f=(DM.info?.faixas||[]); const nx=f.find(x=>x.min>q); const tn=nx?Math.round(nx.min*nx.preco*100)/100:null;
+  if(nx&&tn<=tot){$("dm-sug").hidden=false;$("dm-sug").dataset.q=nx.min;$("dm-sug").textContent=`Dica: levando ${dmD(nx.min)} você paga ${brl(tn)}, o mesmo ou menos. Clique para trocar.`;}else $("dm-sug").hidden=true;
+}
+document.querySelectorAll("#view-diamantes .amt").forEach(b=>b.addEventListener("click",()=>{$("dm-q").value=b.dataset.q;dmPrice();}));
+$("dm-q").addEventListener("input",dmPrice);
+$("dm-sug").addEventListener("click",()=>{$("dm-q").value=$("dm-sug").dataset.q;dmPrice();});
+try{const n=localStorage.getItem("dm_nick")||localStorage.getItem("don_nick");if(n)$("dm-nick").value=n;}catch(_){}
+const dmErr=m=>{$("dm-err").hidden=!m;$("dm-err").textContent=m||"";};
+$("dm-form").addEventListener("submit",async e=>{
+  e.preventDefault(); dmErr("");
+  const nick=$("dm-nick").value.trim(), qtd=Math.floor(+$("dm-q").value), whatsapp=$("dm-zap").value.replace(/\D/g,"");
+  if(nick.length<2){$("dm-nick").focus();return dmErr("Escreva seu nick do jogo.");}
+  if(!(qtd>=1)){$("dm-q").focus();return dmErr("Escolha quantos diamantes você quer.");}
+  if(whatsapp&&(whatsapp.length<10||whatsapp.length>13)){$("dm-zap").focus();return dmErr("Esse WhatsApp não parece certo. Use DDD + número, ou deixe em branco.");}
+  $("dm-go").disabled=true;$("dm-go").textContent="Gerando Pix…";
+  try{
+    const r=await fetch("/api/diamantes/pedido",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nick,qtd,whatsapp})});
+    const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error||"Não conseguimos gerar o Pix agora.");
+    try{localStorage.setItem("dm_nick",nick);localStorage.setItem("dm_pedido",JSON.stringify({id:d.id,t:d.token}));}catch(_){}
+    DM.tok=d.token; dmShow(d);
+  }catch(err){dmErr(err.message);}
+  finally{$("dm-go").textContent="Gerar Pix";dmDrawClosed();}
+});
+function dmBeep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.18,.36].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.12);});}catch(_){}}
+function dmSteps(p){
+  const S=p.status, E=p.etapa; const st={};
+  const set=(k,v)=>st[k]=v;
+  ["pedido","pix","conf","prep","oferta","fim"].forEach(k=>set(k,"todo")); set("pedido","ok");
+  if(S==="aguardando") set("pix","now");
+  else if(S==="expirado"||S==="cancelado") set("pix","bad");
+  else if(S==="pago"){
+    set("pix","ok"); set("conf","ok");
+    if(!E||E==="fila") set("prep","now");
+    else if(E==="leilao"||E==="retry"){set("prep","ok");set("oferta","now");}
+    else if(E==="aceito"){set("prep","ok");set("oferta","ok");set("fim","now");}
+    else if(E==="entregue"){["prep","oferta","fim"].forEach(k=>set(k,"ok"));}
+    else if(E==="manual"){set("prep","ok");set("oferta","ok");set("fim","now");}
+  }
+  const zap=DM.info?.whatsapp;
+  const todo=(t,wait)=>`<div class="dm-todo${wait?" wait":""}"><span class="lbl">${wait?"Aguarde":"O que fazer agora"}</span>${t}</div>`;
+  const left=p.leilaoEm?Math.max(0,120000-(Date.now()-Date.parse(p.leilaoEm))):0;
+  const clock=`<span class="dm-clock" id="dm-clock">${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,"0")}</span>`;
+  const L=[
+    ["pedido","Pedido feito",`${dmD(p.qtd)} para o nick <b>${esc(p.nick)}</b> · ${brl(p.total)}`],
+    ["pix","Pagar o Pix",S==="aguardando"?todo("Pague o Pix pelo app do seu banco, com o QR Code ou o copia e cola ao lado. Não feche esta página."):(S==="expirado"||S==="cancelado")?"Este Pix expirou sem pagamento. Faça um novo pedido quando quiser.":"Pix pago."],
+    ["conf","Pagamento confirmado",st.conf==="ok"?"Recebemos seu pagamento. Obrigado!":""],
+    ["prep","Notificando o MisterAlface para fazer a entrega",st.prep==="now"?todo("Estamos criando o leilão dos seus diamantes no Mercado do jogo. Fique de olho nesta página: em instantes vai aparecer aqui o que fazer.",true):st.prep==="ok"?"Leilão criado no Mercado.":""],
+    ["oferta","Fazer a oferta no leilão",st.oferta==="now"?todo(`${E==="retry"?"<b>Não vimos sua oferta, então anunciamos de novo.</b><br>":""}Abra o <b>Mercado</b> no jogo, procure o leilão de <b>${dmD(p.qtd)}</b> do vendedor <b>Alface</b> e faça uma oferta com o nick <b>${esc(p.nick)}</b> (qualquer valor).${p.leilaoEm?clock:""}`):st.oferta==="ok"?"Oferta aceita.":""],
+    ["fim","Diamantes entregues",E==="entregue"?`Seus ${dmD(p.qtd)} já estão na sua conta.`:E==="manual"?todo(`Estamos finalizando a sua entrega. Pode deixar esta página aberta${zap?` ou <a style="color:var(--accent)" href="https://wa.me/${esc(zap)}" target="_blank" rel="noopener">fale com a gente no WhatsApp</a>`:""}.`,true):st.fim==="now"?todo("Oferta aceita! Os diamantes já estão indo para a sua conta.",true):""],
+  ];
+  return `<ol class="dm-steps">${L.map(([k,t,d],i)=>`<li class="dm-step ${st[k]}"><span class="dm-ic" aria-hidden="true">${st[k]==="ok"?"✓":st[k]==="bad"?"!":i+1}</span><div class="dm-st"><b>${t}</b>${d?`<p>${d}</p>`:""}</div></li>`).join("")}</ol>`;
+}
+const DM_EV={pedido:"Pedido feito",pago:"Pagamento confirmado",fila:"Notificando o MisterAlface",leilao:"Leilão no ar: faça sua oferta",retry:"Leilão anunciado de novo",aceito:"Oferta aceita",entregue:"Diamantes entregues",manual:"Finalizando a entrega"};
+function dmShow(p){
+  DM.p=p; $("dm-form").hidden=true; $("dm-info").hidden=true; dmDrawClosed();
+  const fim=p.etapa==="entregue"||p.status==="expirado"||p.status==="cancelado";
+  $("dm-live").hidden=fim;
+  $("dm-track").innerHTML=dmSteps(p);
+  $("dm-logw").hidden=false; $("dm-log").innerHTML=(p.eventos||[]).slice().reverse().map(e=>`<span><b>${dmHora(e.em)}</b>${esc(DM_EV[e.etapa]||e.etapa)}</span>`).join("");
+  const box=$("dm-pix"); box.hidden=false;
+  if(p.status==="aguardando"&&p.qr_code){
+    if(!box.querySelector("#dm-code")) box.innerHTML=`<p>Escaneie o QR Code no app do seu banco ou use o Pix copia e cola.</p>
+      <img alt="QR Code do Pix de ${brl(p.total)}" src="data:image/png;base64,${p.qr_code_base64}">
+      <b>${brl(p.total)}</b>
+      <div class="copy"><input type="text" id="dm-code" readonly value="${esc(p.qr_code)}" aria-label="Pix copia e cola"><button type="button" class="btn ghost" id="dm-copy">Copiar</button></div>
+      <div class="status"><span class="dot"></span><span>Aguardando pagamento… <span id="dm-left"></span></span></div>
+      <button type="button" class="btn ghost" id="dm-cancel">Cancelar e voltar</button>`;
+    $("dm-copy").onclick=async()=>{const i=$("dm-code");try{await navigator.clipboard.writeText(i.value);$("dm-copy").textContent="Copiado!";}catch(_){i.select();$("dm-copy").textContent="Use Ctrl+C";}};
+    $("dm-cancel").onclick=dmReset;
+  }else if(p.etapa==="entregue"){
+    box.innerHTML=`<div class="dm-done"><i class="star" style="width:28px;height:28px" aria-hidden="true"></i><b>Entrega concluída!</b><p>Seus ${dmD(p.qtd)} já estão na conta de <b>${esc(p.nick)}</b>. Obrigado pela compra e volte sempre!</p><button type="button" class="btn ghost" id="dm-new">Fazer outro pedido</button></div>`;
+    $("dm-new").onclick=dmReset;
+  }else if(p.status==="expirado"||p.status==="cancelado"){
+    box.innerHTML=`<div class="dm-done"><b>Pix expirado</b><p>O tempo para pagar acabou. Faça um novo pedido quando quiser.</p><button type="button" class="btn ghost" id="dm-new">Fazer novo pedido</button></div>`;
+    $("dm-new").onclick=dmReset;
+  }else{
+    box.innerHTML=`<div class="dm-done"><b>Pagamento confirmado ✓</b><p>Acompanhe ao lado o andamento da entrega. Mantenha esta página aberta.</p></div>`;
+  }
+  if((p.etapa==="leilao"||p.etapa==="retry")&&DM.lastEtapa!==p.etapa+p.tentativa){dmBeep();}
+  DM.lastEtapa=(p.etapa||"")+(p.tentativa||"");
+  document.title=(p.etapa==="leilao"||p.etapa==="retry")?"🔔 Faça sua oferta! · Sigma Radar":"Sigma Radar";
+  clearInterval(DM.tick);
+  DM.tick=setInterval(()=>{
+    const el=$("dm-left"); if(el&&DM.p){const l=Math.max(0,Date.parse(DM.p.expira)-Date.now());el.textContent=`(expira em ${Math.floor(l/60000)}:${String(Math.floor(l/1000)%60).padStart(2,"0")})`;}
+    const c=$("dm-clock"); if(c&&DM.p?.leilaoEm){const l=Math.max(0,120000-(Date.now()-Date.parse(DM.p.leilaoEm)));c.textContent=`${Math.floor(l/60000)}:${String(Math.floor(l/1000)%60).padStart(2,"0")}`;}
+  },1000);
+  clearTimeout(DM.timer); if(!fim) DM.timer=setTimeout(dmPoll,3000);
+}
+async function dmPoll(){
+  if(!DM.p) return;
+  try{const r=await fetch(`/api/diamantes/pedido/${encodeURIComponent(DM.p.id)}?t=${encodeURIComponent(DM.tok)}`,{cache:"no-store"});
+    if(r.status===404){dmReset();return;} if(r.ok){dmShow(await r.json());return;}}catch(_){}
+  DM.timer=setTimeout(dmPoll,5000);
+}
+function dmReset(){
+  clearTimeout(DM.timer);clearInterval(DM.tick);DM.p=null;DM.tok=null;DM.lastEtapa=null;document.title="Sigma Radar";
+  try{localStorage.removeItem("dm_pedido");}catch(_){}
+  $("dm-pix").hidden=true;$("dm-pix").innerHTML="";$("dm-track").innerHTML="";$("dm-logw").hidden=true;$("dm-live").hidden=true;
+  $("dm-form").hidden=false;$("dm-info").hidden=false;dmLoad();
+}
+let dmLoaded=false;
+function dmOpen(){
+  if(!dmLoaded){dmLoaded=true;dmLoad();try{const s=JSON.parse(localStorage.getItem("dm_pedido")||"null");if(s&&s.id&&s.t){DM.tok=s.t;DM.p={id:s.id};dmPoll();}}catch(_){}}
+}
 route();
 </script>

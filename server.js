@@ -5,6 +5,7 @@
 //   PUBLIC_URL            Endereço público do site, ex.: https://sigma-radar.onrender.com
 //   DONOR_FALLBACK_EMAIL  E-mail usado como pagador quando o doador não informa um
 //   DONATIONS_SINCE       Data (AAAA-MM-DD) a partir da qual as doações contam no ranking
+//   BOT_KEY               Chave secreta que o programa de vendas de diamantes (PC) usa para falar com o site
 import express from "express";
 import crypto from "node:crypto";
 import path from "node:path";
@@ -16,6 +17,7 @@ import { createAnalytics } from "./analytics.js";
 import { createHunts } from "./hunts.js";
 import { createRefs } from "./refs.js";
 import { registerPages } from "./pages.js";
+import { createDiamantes } from "./diamantes.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const {
@@ -177,7 +179,7 @@ app.post("/api/webhook", express.json({ limit: "64kb" }), (req, res) => {
   const type = req.query.type || req.body?.type;
   if (type !== "payment") return;
   queueMicrotask(async () => {
-    try { record(await mp(`/v1/payments/${encodeURIComponent(dataId)}`)); }
+    try { const p = await mp(`/v1/payments/${encodeURIComponent(dataId)}`); record(p); diamantes.registrarPagamento(p); }
     catch (e) { console.error("[webhook]", e.message); }
   });
 });
@@ -191,6 +193,11 @@ app.use(createHunts({ rootDir: __dirname }).router);
 app.use(createRefs({ siteUrl: process.env.REFS_SITE_URL || SITE_URL, adminAuth: banners.auth }).router); /* aba Referências */
 app.get("/marbles", (req, res) => { res.set("Cache-Control", "no-cache"); res.sendFile(path.join(__dirname, "marbles.html")); }); /* ranking do torneio de Marbles */
 app.get("/admin", (req, res) => { res.set("Cache-Control", "no-store"); res.set("X-Robots-Tag", "noindex"); res.sendFile(path.join(__dirname, "admin.html")); });
+
+/* Venda de diamantes pelo site (aba Diamantes) */
+const diamantes = createDiamantes({ mp, publicUrl: PUBLIC_URL, botKey: (process.env.BOT_KEY || "").trim(), payerEmail: DONOR_FALLBACK_EMAIL,
+  enabled: !!MP_ACCESS_TOKEN && !!(process.env.BOT_KEY || "").trim(), whatsapp: "5531990913654" });
+app.use(diamantes.router);
 
 app.use("/api", express.json({ limit: "8kb" }));
 
@@ -277,4 +284,5 @@ app.listen(PORT, () => {
   console.log(`Sigma Radar no ar na porta ${PORT}`);
   syncFromMP();
   setInterval(syncFromMP, 10 * 60 * 1000).unref();
+  if (MP_ACCESS_TOKEN) { diamantes.sincronizar(); setInterval(diamantes.sincronizar, 10 * 60 * 1000).unref(); }
 });
