@@ -1147,6 +1147,7 @@ function route(){
     const tab=$("tab-"+v); if(tab){ if(v===view) tab.setAttribute("aria-current","page"); else tab.removeAttribute("aria-current"); }
   }
   if(view==="doacoes"){ loadDonors(); }
+  { const hero=document.querySelector("section.hero"); const era=hero&&hero.style.display==="none"; if(hero) hero.style.display=view==="diamantes"?"none":""; if(view==="diamantes"&&!era) window.scrollTo(0,0); }
   if(view==="diamantes"){ dmOpen(); } dmPresencaOn(view==="diamantes");
   if(view==="jogadores"){ drawPlayers(); }
   if(view==="referencias"){ loadRefs(); }
