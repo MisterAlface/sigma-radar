@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torneio de Marbles · Sigma Radar</title>
+<meta name="description" content="Ranking mensal do torneio de Marbles on Stream na live do MisterAlface: Grand Prix toda segunda e quarta às 20:30, 1.000 diamantes por mês.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060A13;--panel:#0E1626;--surface-3:#15223A;--line:#1B2840;--line2:#2A3D5E;--fg:#E8EEF8;--strong:#F5F9FF;--muted:#9AA8C2;--soft:#B6C3D9;
+  --gold:#F5C451;--accent:#3FE0C5;--on-accent:#03170F;--silver:#D5DBE6;--bronze:#D9894A;--sub:#A78BFA;
+  --f-hero:"Unbounded","Chakra Petch",system-ui,sans-serif;--f-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --glass:color-mix(in srgb,var(--panel) 74%,transparent);--shadow-card:inset 0 1px 0 #ffffff0f,0 18px 40px -20px #000d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font:15px/1.5 var(--f-body);
+  background:radial-gradient(1000px 520px at 88% -8%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 62%),radial-gradient(760px 460px at -5% 40%,color-mix(in srgb,var(--gold) 5%,transparent),transparent 60%),var(--bg) fixed}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,100% - 32px);margin:0 auto}
+.inner{width:min(988px,100% - 32px);margin:0 auto}
+
+/* topo igual ao site */
+.topbar{position:sticky;top:0;z-index:20;padding-top:12px}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:58px;padding:8px 10px 8px 18px;background:var(--glass);border:1px solid var(--line2);border-radius:999px;box-shadow:var(--shadow-card);backdrop-filter:blur(18px) saturate(1.4)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font:500 16px var(--f-hero);letter-spacing:.04em;text-transform:uppercase}
+.topnav{display:flex;gap:4px;margin-left:10px;overflow-x:auto;scrollbar-width:none}
+.tab{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--muted);padding:8px 16px;border-radius:999px;white-space:nowrap}
+.tab:hover{color:var(--strong)}
+.tab[aria-current]{color:var(--strong);background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)}
+.byline{margin-left:auto;display:flex;align-items:center;gap:8px;background:#0C1A12;border:1px solid #1F4A2A;border-radius:999px;padding:4px 12px 4px 4px;font-size:13px;white-space:nowrap}
+.byline img{border-radius:50%}
+.byline b{color:#6BDB5A}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,72px) 0 28px}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:16px;height:1px;background:currentColor}
+h1{font:400 clamp(34px,6vw,64px)/1.02 var(--f-hero);text-transform:uppercase;margin:14px 0 16px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--soft);max-width:640px;margin:0;font-size:16px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:26px}
+.stat b{display:block;font:400 30px var(--f-hero)}
+.stat span{font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* faixa de seção (igual ao "Top 10 caçadores") */
+.band{background:var(--accent);color:#061412;padding:26px 0 30px;margin-top:20px;position:relative;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 22px,#000 22px 30px,transparent 30px 34px) bottom/100% 12px no-repeat;
+          mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 22px,#000 22px 30px,transparent 30px 34px) bottom/100% 12px no-repeat}
+.band h2{font:400 clamp(24px,4.4vw,46px)/1.05 var(--f-hero);text-transform:uppercase;margin:0}
+.band p{margin:6px 0 0;font-weight:600;font-size:14px}
+.band .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.band select{font:600 14px var(--f-body);color:#061412;background:#ffffff40;border:1px solid #06141255;border-radius:999px;padding:8px 14px}
+.band select option{color:#000}
+section{padding-bottom:10px}
+
+/* pódio */
+.podio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 14px;align-items:end}
+.pd{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center;box-shadow:var(--shadow-card)}
+.pd.p1{padding-top:28px;border-color:color-mix(in srgb,var(--gold) 55%,transparent);box-shadow:0 0 34px -10px color-mix(in srgb,var(--gold) 45%,transparent),var(--shadow-card)}
+.pd .medal{width:34px;height:34px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#14110A}
+.pd .nick{font-weight:700;font-size:16px;word-break:break-word}
+.pd .pts{font:400 22px var(--f-hero);margin-top:4px}
+.pd .prem{font:500 12px var(--f-mono);color:var(--muted);margin-top:4px;letter-spacing:.06em}
+.p1 .medal{background:var(--gold)}.p2 .medal{background:var(--silver)}.p3 .medal{background:var(--bronze)}
+.p1 .pts{color:var(--gold)}
+
+/* linhas do ranking */
+.rows{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.rk{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:#060A13;border:1px solid var(--line2)}
+.r1 .rk{background:var(--gold);color:#14110A;border:0}.r2 .rk{background:var(--silver);color:#14110A;border:0}.r3 .rk{background:var(--bronze);color:#14110A;border:0}
+.who{flex:1;min-width:0}
+.who b{font-weight:700;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:3px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--soft);font-weight:600}
+.chip{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;border:1px solid}
+.chip.sub{color:#C9B8FF;border-color:#5B47A6;background:#1C1638}
+.chip.emp{color:var(--gold);border-color:#6B5520;background:#2A2410}
+.chip.x2{color:var(--accent);border-color:#1F5E55;background:#0F2A2A}
+.num{text-align:right;flex:none}
+.num b{display:block;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.num span{font:500 10px var(--f-mono);letter-spacing:.12em;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin:10px 2px 0}
+.empty{text-align:center;padding:34px;color:var(--muted);background:var(--panel);border:1px dashed var(--line2);border-radius:12px}
+
+/* GPs */
+.gps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:22px}
+.gp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+.gp h3{font:500 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.gp ol{margin:0;padding-left:22px;line-height:1.75}
+.gp .p{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* regras / hall */
+.cards{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow-card)}
+.card h3{font:400 16px var(--f-hero);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+.card ul{margin:0;padding-left:18px;line-height:1.8;color:var(--soft)}
+.card ul b{color:var(--strong)}
+.hall ul{list-style:none;padding:0}
+
+/* admin */
+#admin{display:none;margin-top:22px}#admin.on{display:block}
+#admin input,#admin button,#admin textarea{font:inherit;color:var(--fg);background:#060A13;border:1px solid var(--line2);border-radius:8px;padding:8px 10px}
+#admin button{cursor:pointer;font-weight:600}
+#admin button.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.grid10{display:grid;grid-template-columns:40px 1fr 70px;gap:6px 8px;align-items:center;margin:12px 0}
+.muted{color:var(--muted)}
+
+footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 34px;color:var(--muted);font-size:13px}
+footer .inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer b{color:#6BDB5A}
+@media(max-width:760px){.topnav{display:none}.cards{grid-template-columns:1fr}.podio{grid-template-columns:1fr}.pd.p1{order:-1}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Sigma Radar, página inicial">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#3FE0C5" stroke-width="1.5"/><circle cx="15" cy="15" r="7.5" fill="none" stroke="#3FE0C5" stroke-opacity=".5" stroke-width="1.2"/><path d="M15 15 L26 9" stroke="#3FE0C5" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="19" r="2.2" fill="#F5C451"/></svg>
+      <b>Sigma Radar</b>
+    </a>
+    <nav class="topnav" aria-label="Seções">
+      <a class="tab" href="/#capturas">Capturas</a>
+      <a class="tab" href="/#jogadores">Jogadores</a>
+      <a class="tab" href="/#doacoes">Doações</a>
+      <a class="tab" href="/marbles" aria-current="page">Marbles</a>
+    </nav>
+    <a class="byline" href="https://twitch.tv/misteralface" target="_blank" rel="noopener" aria-label="Criado por MisterAlface, abrir o canal na Twitch"><img src="/assets/alface-logo.png" alt="" width="30" height="30"><span>Criado por <b>MisterAlface</b></span></a>
+  </div>
+</header>
+
+<main>
+  <div class="inner hero">
+    <div class="eyebrow">Marbles on Stream · twitch.tv/misteralface</div>
+    <h1>Torneio de<br><em>Marbles</em></h1>
+    <p class="lead">Grand Prix de 10 mapas ao vivo na live do MisterAlface. No fim de cada GP, os 10 melhores pontuam no ranking do mês, e o top 3 leva diamantes.</p>
+    <div class="stats">
+      <div class="stat"><b>Seg · Qua</b><span>20:30</span></div>
+      <div class="stat"><b>1.000</b><span>Diamantes por mês</span></div>
+      <div class="stat"><b id="stGps">0</b><span>GPs no mês</span></div>
+      <div class="stat"><b id="stJog">0</b><span>Jogadores pontuando</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="band"><div class="inner top">
+      <div><h2>Ranking do mês</h2><p id="bandSub">Soma dos pontos de todos os GPs</p></div>
+      <select id="mes" aria-label="Mês"></select>
+    </div></div>
+    <div class="inner">
+      <div class="podio" id="podio"></div>
+      <div id="tabela"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="band"><div class="inner"><h2>Grand Prix do mês</h2><p>Top 10 de cada GP e os pontos que valeram</p></div></div>
+    <div class="inner"><div id="listaGps"></div></div>
+  </section>
+
+  <div class="inner">
+    <div class="cards">
+      <div class="card">
+        <h3>Regras</h3>
+        <ul>
+          <li>No fim de cada GP, os <b>10 melhores</b> pontuam: 25 · 18 · 15 · 12 · 10 · 8 · 6 · 4 · 2 · 1</li>
+          <li><b>Subs ganham 1.2x pontos</b></li>
+          <li><b>Último GP do mês vale pontos em dobro</b> (com o bônus de sub, até 60 pontos)</li>
+          <li><b>Empate:</b> os empatados disputam mapas 90%+ até um deles vencer um mapa</li>
+          <li>Premiação: <b>700</b> · <b>200</b> · <b>100</b> diamantes</li>
+        </ul>
+      </div>
+      <div class="card hall">
+        <h3>Hall da Fama</h3>
+        <div id="hall"></div>
+      </div>
+    </div>
+
+    <!-- Painel de lançamento: abrir a página com #admin no fim do endereço -->
+    <div class="card" id="admin">
+      <h3>Lançar GP</h3>
+      <p class="muted" style="margin:0">Os resultados ficam salvos neste navegador. Use "Exportar" para guardar um backup.</p>
+      <div class="bar">
+        <input type="date" id="aData">
+        <label><input type="checkbox" id="aDobro"> Último GP do mês (x2)</label>
+      </div>
+      <div class="grid10" id="aGrid"></div>
+      <div class="bar">
+        <button class="pri" id="aSalvar">Salvar GP</button>
+        <button id="aExport">Exportar</button>
+        <button id="aImport">Importar</button>
+      </div>
+      <h3 style="margin-top:14px">Desempate do mês</h3>
+      <p class="muted" style="margin:0 0 8px">Depois da disputa nos mapas 90%+, escreva os nicks empatados na ordem final, separados por vírgula.</p>
+      <div class="bar">
+        <input id="aDesemp" style="flex:1;min-width:220px" placeholder="vencedor, segundo, ...">
+        <button id="aDesSalvar">Salvar desempate</button>
+      </div>
+      <h3 style="margin-top:14px">GPs lançados</h3>
+      <div id="aLista"></div>
+      <textarea id="aJson" rows="6" style="width:100%;margin-top:10px;display:none"></textarea>
+    </div>
+  </div>
+</main>
+
+<footer><div class="inner">
+  <span>Torneio da live <a href="https://twitch.tv/misteralface" target="_blank" rel="noopener">twitch.tv/misteralface</a> · <a href="/">← Voltar para o Sigma Radar</a></span>
+  <span>Criado por <b>MisterAlface</b></span>
+</div></footer>
+
+<script>
+/* ===== Dados iniciais (vazio até o primeiro GP) ===== */
+const DADOS_INICIAIS = { gps: [
+  {data:'2026-11-30', mes:'2026-12', dobro:false, resultado:[{nick:"dwgrahambell",sub:false},{nick:"pocassacul",sub:false},{nick:"misteralface",sub:false},{nick:"emanuellima777",sub:false},{nick:"pandaoanimal",sub:false},{nick:"luksmoris",sub:false},{nick:"0800neco0",sub:false},{nick:"tudoidle",sub:false},{nick:"ergohs",sub:false},{nick:"thon_iguro",sub:false}]}
+], desempates: {} };
+
+const PTS = [25,18,15,12,10,8,6,4,2,1];
+const PREMIO = ['700 DIAMANTES','200 DIAMANTES','100 DIAMANTES'];
+const CHAVE = 'marbles-ranking-v1';
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+function carregar(){
+  if(location.hash==='#admin'){ try{ const s = localStorage.getItem(CHAVE); if(s) return JSON.parse(s); }catch(e){} }
+  return JSON.parse(JSON.stringify(DADOS_INICIAIS));
+}
+function salvar(d){ try{ localStorage.setItem(CHAVE, JSON.stringify(d)); }catch(e){} }
+let DADOS = carregar();
+if(location.search.includes('demo')) DADOS = demo();
+
+const r1 = n => Math.round(n*10)/10;
+const fmt = n => r1(n).toLocaleString('pt-BR',{maximumFractionDigits:1});
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mesDe = x => typeof x==='string' ? x.slice(0,7) : (x.mes || x.data.slice(0,7));
+const nomeMes = m => MESES[+m.slice(5,7)-1]+' '+m.slice(0,4);
+const dataBR = d => d.slice(8,10)+'/'+d.slice(5,7);
+const chave = n => n.trim().toLowerCase();
+
+function pontos(pos, sub, dobro){ return r1(PTS[pos] * (dobro?2:1) * (sub?1.2:1)); }
+
+function ranking(mes){
+  const gps = DADOS.gps.filter(g=>mesDe(g)===mes).sort((a,b)=>a.data.localeCompare(b.data));
+  const map = {};
+  gps.forEach(g=>g.resultado.forEach((r,i)=>{
+    if(!r.nick) return;
+    const k = chave(r.nick);
+    const p = map[k] ||= {nick:r.nick, pts:0, gps:0, vit:0, pod:0, sub:false};
+    p.pts = r1(p.pts + pontos(i, r.sub, g.dobro));
+    p.gps++; if(i===0) p.vit++; if(i<3) p.pod++; if(r.sub) p.sub = true;
+  }));
+  const ordemDes = (DADOS.desempates[mes]||[]).map(chave);
+  const lista = Object.values(map).sort((a,b)=>{
+    if(b.pts!==a.pts) return b.pts-a.pts;
+    const ia = ordemDes.indexOf(chave(a.nick)), ib = ordemDes.indexOf(chave(b.nick));
+    if(ia>-1 && ib>-1) return ia-ib;
+    return a.nick.localeCompare(b.nick);
+  });
+  // marca empates ainda não resolvidos
+  lista.forEach((p,i)=>{
+    const outros = lista.filter(o=>o!==p && o.pts===p.pts);
+    p.empate = outros.length>0 && !(ordemDes.includes(chave(p.nick)) && outros.every(o=>ordemDes.includes(chave(o.nick))));
+  });
+  // posição: empatados sem desempate dividem a posição
+  lista.forEach((p,i)=>{ p.pos = (i>0 && p.empate && lista[i-1].pts===p.pts && lista[i-1].empate) ? lista[i-1].pos : i+1; });
+  return {lista, gps};
+}
+
+function meses(){
+  const set = new Set(DADOS.gps.map(g=>mesDe(g)));
+  const hoje = new Date(); set.add(hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0'));
+  return [...set].sort().reverse();
+}
+
+function render(){
+  const sel = document.getElementById('mes');
+  const atual = sel.value;
+  const ms = meses();
+  sel.innerHTML = ms.map(m=>`<option value="${m}">${nomeMes(m)}</option>`).join('');
+  sel.value = ms.includes(atual) ? atual : ms[0];
+  const mes = sel.value;
+  const {lista, gps} = ranking(mes);
+  document.getElementById('stGps').textContent = gps.length;
+  document.getElementById('stJog').textContent = lista.length;
+  document.getElementById('bandSub').textContent = nomeMes(mes) + ' · soma dos pontos de todos os GPs';
+  const subTag = p => p&&p.sub ? '<span class="chip sub">SUB</span>' : '';
+
+  const cls = ['p2','p1','p3'], idx = [1,0,2];
+  document.getElementById('podio').innerHTML = idx.map((ix,k)=>{
+    const p = lista[ix];
+    return `<div class="pd ${cls[k]}"><div class="medal">${ix+1}</div>
+      <div class="nick">${p?esc(p.nick):'—'} ${subTag(p)}</div>
+      <div class="pts">${p?fmt(p.pts)+' pts':'&nbsp;'}</div><div class="prem">${PREMIO[ix]}</div></div>`;
+  }).join('');
+
+  document.getElementById('tabela').innerHTML = lista.length ? `<div class="rows">${lista.map(p=>`
+      <div class="row ${p.pos<=3?'r'+p.pos:''}"><div class="rk">${p.pos}</div>
+        <div class="who"><b>${esc(p.nick)}</b> ${subTag(p)}${p.empate?' <span class="chip emp">EMPATE</span>':''}
+          <div class="meta"><span><strong>${p.gps}</strong> GP${p.gps>1?'s pontuados':' pontuado'}</span><span><strong>${p.vit}</strong> vitória${p.vit===1?'':'s'}</span><span class="hide-m"><strong>${p.pod}</strong> pódio${p.pod===1?'':'s'}</span></div></div>
+        <div class="num"><b>${fmt(p.pts)}</b><span>PONTOS</span></div></div>`).join('')}</div>
+      ${lista.some(p=>p.empate)?'<p class="note">EMPATE: posição a definir na disputa em mapas 90%+.</p>':''}`
+    : `<div class="empty">Nenhum GP neste mês ainda. Segunda e quarta, 20:30! 🎱</div>`;
+
+  document.getElementById('listaGps').innerHTML = gps.length ? `<div class="gps">${gps.map((g,n)=>`
+    <div class="gp"><h3>GP #${n+1} · ${dataBR(g.data)}${g.dobro?' <span class="chip x2">x2</span>':''}</h3>
+    <ol>${g.resultado.map((r,i)=>r.nick?`<li>${esc(r.nick)}${r.sub?' 💜':''} <span class="p">+${fmt(pontos(i,r.sub,g.dobro))}</span></li>`:'').join('')}</ol></div>`).join('')}</div>`
+    : `<div class="empty" style="margin-top:22px">Os resultados de cada GP aparecem aqui.</div>`;
+
+  const hoje = new Date(); const mesAtual = hoje.getFullYear()+'-'+String(hoje.getMonth()+1).padStart(2,'0');
+  const passados = ms.filter(m=>m<mesAtual && ranking(m).lista.length);
+  document.getElementById('hall').innerHTML = passados.length ? `<ul>${passados.map(m=>{
+      const t = ranking(m).lista.slice(0,3);
+      return `<li><b>${nomeMes(m)}:</b> ${t.map((p,i)=>['🥇','🥈','🥉'][i]+' '+esc(p.nick)).join(' · ')}</li>`;}).join('')}</ul>`
+    : `<p class="muted" style="margin:0">Os campeões de cada mês ficam guardados aqui.</p>`;
+
+  renderAdmin(mes);
+}
+
+/* ===== Painel admin ===== */
+function montarGrid(){
+  document.getElementById('aGrid').innerHTML = '<b class="muted">#</b><b class="muted">Nick</b><b class="muted">Sub</b>' +
+    PTS.map((_,i)=>`<span>${i+1}º</span><input id="n${i}" placeholder="nick"><label><input type="checkbox" id="s${i}"> 💜</label>`).join('');
+  document.getElementById('aData').value = new Date().toISOString().slice(0,10);
+}
+function renderAdmin(mes){
+  const gps = DADOS.gps.map((g,i)=>({g,i})).filter(o=>mesDe(o.g)===mes);
+  document.getElementById('aLista').innerHTML = gps.length ? gps.map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:6px 0">
+     <span>${dataBR(o.g.data)}${o.g.dobro?' (x2)':''} — 1º ${esc(o.g.resultado[0]?.nick||'')}</span>
+     <span><button data-ed="${o.i}">Editar</button> <button data-rm="${o.i}">Remover</button></span></div>`).join('')
+    : '<p class="muted">Nenhum GP lançado neste mês.</p>';
+  document.getElementById('aDesemp').value = (DADOS.desempates[mes]||[]).join(', ');
+}
+let editando = -1;
+document.addEventListener('click', e=>{
+  const t = e.target;
+  if(t.dataset.rm!==undefined){ if(t.dataset.confirm){ DADOS.gps.splice(+t.dataset.rm,1); salvar(DADOS); render(); } else { t.dataset.confirm=1; t.textContent='Confirmar?'; } }
+  if(t.dataset.ed!==undefined){
+    const g = DADOS.gps[+t.dataset.ed]; editando = +t.dataset.ed;
+    document.getElementById('aData').value = g.data; document.getElementById('aDobro').checked = !!g.dobro;
+    PTS.forEach((_,i)=>{ document.getElementById('n'+i).value = g.resultado[i]?.nick||''; document.getElementById('s'+i).checked = !!g.resultado[i]?.sub; });
+    document.getElementById('aSalvar').textContent = 'Salvar alterações';
+  }
+});
+document.getElementById('aSalvar').onclick = ()=>{
+  const data = document.getElementById('aData').value; if(!data) return;
+  const resultado = PTS.map((_,i)=>({nick:document.getElementById('n'+i).value.trim(), sub:document.getElementById('s'+i).checked}));
+  if(!resultado[0].nick) return;
+  const gp = {data, dobro:document.getElementById('aDobro').checked, resultado};
+  if(editando>-1) DADOS.gps[editando] = gp; else DADOS.gps.push(gp);
+  editando = -1; document.getElementById('aSalvar').textContent = 'Salvar GP';
+  salvar(DADOS); montarGrid(); document.getElementById('mes').value = mesDe(data); render();
+};
+document.getElementById('aDesSalvar').onclick = ()=>{
+  const mes = document.getElementById('mes').value;
+  const lista = document.getElementById('aDesemp').value.split(',').map(s=>s.trim()).filter(Boolean);
+  if(lista.length) DADOS.desempates[mes] = lista; else delete DADOS.desempates[mes];
+  salvar(DADOS); render();
+};
+document.getElementById('aExport').onclick = ()=>{ const ta = document.getElementById('aJson'); ta.style.display='block'; ta.value = JSON.stringify(DADOS); ta.select(); };
+document.getElementById('aImport').onclick = ()=>{
+  const ta = document.getElementById('aJson');
+  if(ta.style.display!=='block' || !ta.value.trim()){ ta.style.display='block'; ta.value=''; ta.placeholder='Cole o backup aqui e clique em Importar de novo'; return; }
+  try{ const d = JSON.parse(ta.value); if(Array.isArray(d.gps)){ DADOS = {gps:d.gps, desempates:d.desempates||{}}; salvar(DADOS); ta.value=''; ta.style.display='none'; render(); } }catch(e){ ta.value='Backup inválido'; }
+};
+
+function demo(){
+  const nomes = ['Alface','Pikachu99','Tchola','ShinyHunter','Mewtwo_BR','Bolinha','Zezinho','LuaCheia','Turbo','Kiko','Dudu','Nina'];
+  const subs = new Set(['Alface','Tchola','LuaCheia']);
+  const datas = ['2026-12-02','2026-12-07','2026-12-09','2026-12-14','2026-12-16','2026-12-21','2026-12-23','2026-12-28','2026-12-30'];
+  let seed = 7; const rnd = ()=> (seed = (seed*9301+49297)%233280)/233280;
+  return { desempates:{}, gps: datas.map((d,i)=>({data:d, dobro:i===datas.length-1,
+    resultado:[...nomes].sort(()=>rnd()-.5).slice(0,10).map(n=>({nick:n, sub:subs.has(n)}))})) };
+}
+
+document.getElementById('mes').onchange = render;
+if(location.hash==='#admin') document.getElementById('admin').classList.add('on');
+window.addEventListener('hashchange',()=>document.getElementById('admin').classList.toggle('on', location.hash==='#admin'));
+montarGrid(); render();
+</script>
+</body>
+</html>
