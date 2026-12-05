@@ -20,7 +20,8 @@ const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(Str
 
 export function createDiamantes({ mp, publicUrl = "", botKey = "", payerEmail = "", enabled = true, whatsapp = "" }) {
   let faixas = PADRAO.map((f) => ({ ...f }));
-  const bot = { vistoEm: 0, ativo: true };
+  const bot = { vistoEm: 0, ativo: true, estoque: null }; // estoque: diamantes livres que o bot informa (null = sem limite)
+  const maxAtual = () => (bot.estoque == null ? QTD_MAX : Math.min(QTD_MAX, bot.estoque));
   const pedidos = new Map();      // id -> pedido
   const porPagamento = new Map(); // paymentId -> id
 
@@ -37,6 +38,7 @@ export function createDiamantes({ mp, publicUrl = "", botKey = "", payerEmail = 
     const h = horaBrasilia();
     if (h < HORA_ABRE || h >= HORA_FECHA) return { aberto: false, motivo: "Vendas todos os dias das 7h às 23h59. Volte mais tarde!" };
     if (Date.now() - bot.vistoEm > BOT_ONLINE_MS || !bot.ativo) return { aberto: false, motivo: "As vendas pelo site estão pausadas agora. Tente de novo em alguns minutos." };
+    if (bot.estoque === 0) return { aberto: false, motivo: "Estamos sem diamantes no momento. Volte mais tarde!" };
     return { aberto: true };
   }
 
@@ -118,7 +120,7 @@ export function createDiamantes({ mp, publicUrl = "", botKey = "", payerEmail = 
 
   router.get("/api/diamantes/info", (req, res) => {
     res.set("Cache-Control", "no-store");
-    res.json({ ...situacao(), faixas: faixas.slice().reverse(), max: QTD_MAX, whatsapp });
+    res.json({ ...situacao(), faixas: faixas.slice().reverse(), max: maxAtual(), whatsapp });
   });
 
   router.post("/api/diamantes/presenca", json, (req, res) => {
@@ -142,6 +144,7 @@ export function createDiamantes({ mp, publicUrl = "", botKey = "", payerEmail = 
     const zap = String(req.body?.whatsapp || "").replace(/\D/g, "").slice(0, 15);
     if (nick.length < 2) return res.status(400).json({ error: "Escreva seu nick do jogo (pelo menos 2 letras)." });
     if (!(qtd >= 1 && qtd <= QTD_MAX)) return res.status(400).json({ error: `Escolha de 1 a ${QTD_MAX.toLocaleString("pt-BR")} diamantes.` });
+    if (qtd > maxAtual()) return res.status(400).json({ error: `No momento temos ${maxAtual().toLocaleString("pt-BR")} diamantes disponíveis. Escolha até essa quantidade.` });
     if (zap && (zap.length < 10 || zap.length > 13)) return res.status(400).json({ error: "Esse WhatsApp não parece certo. Use DDD + número, ou deixe em branco." });
     if (!payerEmail) return res.status(503).json({ error: "As vendas pelo site ainda não foram ativadas." });
     const { unit, total } = preco(qtd);
@@ -193,6 +196,7 @@ export function createDiamantes({ mp, publicUrl = "", botKey = "", payerEmail = 
     const b = req.body || {};
     bot.vistoEm = Date.now();
     bot.ativo = b.ativo !== false;
+    bot.estoque = typeof b.estoque === "number" && Number.isFinite(b.estoque) ? Math.max(0, Math.floor(b.estoque)) : null;
     if (Array.isArray(b.faixas) && b.faixas.length) {
       const ok = b.faixas.map((f) => ({ min: Math.max(1, Math.floor(+f.min)), preco: +f.preco })).filter((f) => f.min >= 1 && f.preco > 0).sort((x, y) => y.min - x.min);
       if (ok.length) { ok[ok.length - 1].min = 1; faixas = ok; }
