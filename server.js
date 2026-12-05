@@ -191,7 +191,7 @@ const visits = createAnalytics({ rootDir: __dirname, auth: banners.auth });
 app.use(visits.router);
 app.use(createHunts({ rootDir: __dirname }).router);
 app.use(createRefs({ siteUrl: process.env.REFS_SITE_URL || SITE_URL, adminAuth: banners.auth }).router); /* aba Referências */
-app.get("/marbles", (req, res) => { res.set("Cache-Control", "no-cache"); res.sendFile(path.join(__dirname, "marbles.html")); }); /* ranking do torneio de Marbles */
+app.get("/marbles", (req, res) => res.redirect(301, "/")); /* aba Marbles removida */
 app.get("/admin", (req, res) => { res.set("Cache-Control", "no-store"); res.set("X-Robots-Tag", "noindex"); res.sendFile(path.join(__dirname, "admin.html")); });
 
 /* Venda de diamantes pelo site (aba Diamantes) */
