@@ -5,7 +5,7 @@
 //   PUBLIC_URL            Endereço público do site, ex.: https://sigma-radar.onrender.com
 //   DONOR_FALLBACK_EMAIL  E-mail usado como pagador quando o doador não informa um
 //   DONATIONS_SINCE       Data (AAAA-MM-DD) a partir da qual as doações contam no ranking
-//   BOT_KEY               Chave secreta que o programa de vendas de diamantes (PC) usa para falar com o site
+//   BOT_KEY               Chave secreta do painel de vendas de diamantes
 import express from "express";
 import crypto from "node:crypto";
 import path from "node:path";

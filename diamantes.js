@@ -1,14 +1,13 @@
 // Venda de diamantes pelo site (Pix Mercado Pago) — Criado por MisterAlface
 // O site gera o Pix e mostra o andamento ao vivo. A entrega no Mercado do jogo é feita
-// pelo programa de vendas do MisterAlface, que roda no PC dele e conversa com o site por
-// /api/bot/diamantes (protegido pela chave BOT_KEY, configurada no Render).
+// pelo MisterAlface, direto da conta Alface.
 import crypto from "node:crypto";
 import express from "express";
 
 const TAG = "sigma-radar-dm";          // marca os pedidos de diamantes no Mercado Pago
 const PIX_MIN = 30;                    // validade do Pix
 const QTD_MAX = 20000;
-const BOT_ONLINE_MS = 90 * 1000;       // o programa de entrega precisa ter dado sinal nesse intervalo
+const BOT_ONLINE_MS = 90 * 1000;       // tempo sem sinal do painel de vendas antes de pausar o site
 const HORA_ABRE = 7, HORA_FECHA = 24;  // 07:00 às 23:59 (Brasília)
 const PADRAO = [{ min: 1000, preco: 0.33 }, { min: 500, preco: 0.34 }, { min: 100, preco: 0.35 }, { min: 1, preco: 0.37 }];
 
@@ -188,9 +187,8 @@ export function createDiamantes({ mp, publicUrl = "", botKey = "", payerEmail = 
     res.json(publico(p));
   });
 
-  // ---------- programa de entrega (PC do MisterAlface) ----------
-  // Ele chama a cada poucos segundos: manda a tabela de preços e os avisos do andamento,
-  // e recebe os pedidos pagos que ainda não foram entregues.
+  // ---------- painel de vendas do MisterAlface ----------
+  // Atualiza preços, estoque e o andamento das entregas, e lista os pedidos pagos a entregar.
   router.post("/api/bot/diamantes", json, (req, res) => {
     if (!botKey || !safeEq(botKey, req.get("x-bot-key") || "")) return res.status(401).json({ error: "chave inválida" });
     const b = req.body || {};
