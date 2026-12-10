@@ -19,6 +19,8 @@ import express from "express";
 const FILE = "data/hunts.json";
 const KEEP_DAYS = 60;                  // instalação que não envia há 60 dias sai da conta
 const MAX_FACTS = 300, MAX_RUNS = 300; // por relatório
+const MAX_ANALISE = 300;               // leituras do painel Análise por relatório (extensão 2.x)
+const MIN_ANALISE_MIN = 5;             // leitura do Análise só entra com 5+ min de amostra
 const MIN_RUN_MS = 5 * 60000;          // resultado de líder só entra com 5 min de hunt...
 const MIN_RUN_KILLS = 30;              // ...e 30 abates
 const SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/;
@@ -57,7 +59,21 @@ export function cleanReport(body) {
     if (kh < 10 || kh > 12000) continue;                                                       // abates/h impossível
     r[`${x.slug}|${sp}|${fb}`] = [ms, kills];
   }
-  return Object.keys(f).length || Object.keys(r).length ? { f, r } : null;
+  // extensão 2.x (somente leitura): o que o painel "Análise" do jogo mostra, por hunt
+  const a = {};
+  const analise = body && typeof body.analise === "object" && body.analise && !Array.isArray(body.analise) ? body.analise : {};
+  for (const slug of Object.keys(analise).slice(0, MAX_ANALISE)) {
+    const x = analise[slug];
+    if (!SLUG.test(slug) || !x || typeof x !== "object") continue;
+    const xph = int(x.xph, 1, 5e9), kh = int(x.kh, 1, 20000), min = num(x.min, MIN_ANALISE_MIN, 6000);
+    if (xph === null || kh === null || min === null) continue;
+    const o = { x: xph, k: kh, m: round(min, 1) };
+    const loot = int(x.loot, 0, 5e9); if (loot !== null) o.l = loot;
+    const lucro = int(x.lucro, -5e9, 5e9); if (lucro !== null) o.p = lucro;
+    if (typeof x.nome === "string") o.n = x.nome.replace(/[<>]/g, "").trim().slice(0, 40);
+    a[slug] = o;
+  }
+  return Object.keys(f).length || Object.keys(r).length || Object.keys(a).length ? { f, r, a } : null;
 }
 
 export function createHunts({ rootDir, minGapMs = 30000, ipMax = 30, ipNewMax = 8, maxBytes = 900 * 1024, maxInstalls = 5000,
@@ -178,6 +194,7 @@ export function createHunts({ rootDir, minGapMs = 30000, ipMax = 30, ipNewMax = 
   function aggregate() {
     const t = today(), F = {}, G = {};
     let players = 0;
+    const A = {};
     for (const v of Object.values(db.inst)) {
       if (t - v.t > KEEP_DAYS) continue;
       players++;
@@ -188,6 +205,13 @@ export function createHunts({ rootDir, minGapMs = 30000, ipMax = 30, ipNewMax = 
         if (typeof f.x === "number") o.extra.push(f.x);
         if (typeof f.l === "number") o.loot.push(f.l);
         if (typeof f.d === "number") o.xd.push(f.d);
+      }
+      for (const [slug, x] of Object.entries(v.a || {})) {
+        const o = (A[slug] ||= { nome: {}, x: [], k: [], l: [], p: [] });
+        if (x.n) o.nome[x.n] = (o.nome[x.n] || 0) + 1;
+        o.x.push(x.x); o.k.push(x.k);
+        if (typeof x.l === "number") o.l.push(x.l);
+        if (typeof x.p === "number") o.p.push(x.p);
       }
       for (const [key, run] of Object.entries(v.r || {})) {
         const ms = Number(run && run[0]), kills = Number(run && run[1]);
@@ -213,7 +237,19 @@ export function createHunts({ rootDir, minGapMs = 30000, ipMax = 30, ipNewMax = 
       const [slug, sp, fb] = key.split("|");
       (runs[slug] ||= []).push([Number(sp), Number(fb), G[key].kh.length, Math.round(median(G[key].kh)), Math.round(G[key].ms / 60000)]);
     }
-    return { v: 1, players, since: db.since, boot: BOOT, loaded, facts, runs };
+    // analise[slug] = { nome, xph, kh, loot, lucro, n }  (medianas do painel Análise; n = jogadores)
+    const analise = {};
+    for (const [slug, o] of Object.entries(A)) {
+      const nome = Object.entries(o.nome).sort((p, q) => q[1] - p[1])[0];
+      analise[slug] = {
+        nome: nome ? nome[0] : slug,
+        xph: Math.round(median(o.x)), kh: Math.round(median(o.k)),
+        loot: o.l.length ? Math.round(median(o.l)) : null,
+        lucro: o.p.length ? Math.round(median(o.p)) : null,
+        n: o.x.length
+      };
+    }
+    return { v: 1, players, since: db.since, boot: BOOT, loaded, facts, runs, analise };
   }
   const stats = () => {
     if (!cache || Date.now() - cache.at > 60000) cache = { at: Date.now(), data: aggregate() };
@@ -293,9 +329,9 @@ export function createHunts({ rootDir, minGapMs = 30000, ipMax = 30, ipNewMax = 
     if (!db.inst[key] && tooManyNew(req.ip)) return res.status(429).set("Retry-After", "3600").json({ error: "Muitas instalações novas deste endereço hoje." });
     lastAt.set(key, now);
     if (!db.inst[key] && Object.keys(db.inst).length >= maxInstalls) prune(db); // memória cheia: saem as mais antigas
-    db.inst[key] = { t: today(), f: clean.f, r: clean.r };
+    db.inst[key] = { t: today(), f: clean.f, r: clean.r, a: clean.a };
     dirty.add(key); lastReportAt = now; cache = null;
-    res.json({ ok: true, at: now, players: stats().players, accepted: { facts: Object.keys(clean.f).length, runs: Object.keys(clean.r).length } });
+    res.json({ ok: true, at: now, players: stats().players, accepted: { facts: Object.keys(clean.f).length, runs: Object.keys(clean.r).length, analise: Object.keys(clean.a).length } });
   });
 
   // corpo grande demais ou JSON quebrado: responde em JSON em vez de cair na página do site
