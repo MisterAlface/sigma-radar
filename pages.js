@@ -4,6 +4,7 @@
 //   /como-funciona    o que são brokes, de onde vêm os dados, como ler as médias
 //   /sobre, /contato
 //   /sitemap.xml      todas as páginas acima
+import { registerGuides, GUIDES } from "./guias.js";
 const TYPE_PT = { normal: "Normal", fire: "Fogo", water: "Água", grass: "Planta", electric: "Elétrico", ice: "Gelo", fighting: "Lutador", poison: "Venenoso", ground: "Terra", flying: "Voador", psychic: "Psíquico", bug: "Inseto", rock: "Pedra", ghost: "Fantasma", dragon: "Dragão", dark: "Sombrio", steel: "Aço", fairy: "Fada" };
 const RAR = [["RARO", "Raro"], ["ÉPICO", "Épico"], ["LENDÁRIO", "Lendário"]];
 
@@ -67,10 +68,10 @@ ${ads ? `<meta name="google-adsense-account" content="ca-${ads}"><script async s
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/<\//g, "<\\/")}</script>` : ""}
 <style>${CSS}</style></head><body>
 <header class="top"><div class="w"><a class="brand" href="/">${LOGO}<b>SIGMA <span>RADAR</span></b></a>
-<nav aria-label="Principal"><a href="/">Capturas</a><a href="/shiny">Todos os shinies</a><a href="/#jogadores">Jogadores</a><a href="/como-funciona">Como funciona</a><a href="/#doacoes">Apoie</a></nav></div></header>
+<nav aria-label="Principal"><a href="/">Capturas</a><a href="/shiny">Todos os shinies</a><a href="/#jogadores">Jogadores</a><a href="/guias">Guias</a><a href="/como-funciona">Como funciona</a><a href="/#doacoes">Apoie</a></nav></div></header>
 <main class="w">${body}</main>
 <footer class="foot"><div class="w"><p>Sigma Radar é um site feito de player para player por <a href="https://twitch.tv/misteralface" rel="noopener">MisterAlface</a>, sem vínculo oficial com o Poke Sigma. Dados do canal #sigma-radar do Discord do Sigma Project, atualizados todo dia.</p>
-<p><a href="/sobre">Sobre</a> · <a href="/como-funciona">Como funciona</a> · <a href="/contato">Contato</a> · <a href="/privacidade">Privacidade</a> · <a href="/shiny">Todos os shinies</a></p></div></footer>
+<p><a href="/sobre">Sobre</a> · <a href="/guias">Guias</a> · <a href="/como-funciona">Como funciona</a> · <a href="/contato">Contato</a> · <a href="/privacidade">Privacidade</a> · <a href="/shiny">Todos os shinies</a></p></div></footer>
 </body></html>`;
   }
 
@@ -232,10 +233,11 @@ ${ex ? `<p>Exemplo: o <a href="/shiny/${ex.slug}">${esc(ex.p)} shiny</a> tem mé
   app.get("/como-funciona", (req, res) => send(res, howPage(index())));
   app.get("/sobre", (req, res) => send(res, aboutPage()));
   app.get("/contato", (req, res) => send(res, contactPage()));
+  registerGuides(app, { page, index, esc, fmt, pct, send });
   app.get("/sitemap.xml", (req, res) => {
     const ix = index(); const d = (ix.S.meta?.until || new Date().toISOString()).slice(0, 10);
     const u = (p, f, pr, lm = d) => `  <url><loc>${siteUrl}${p}</loc><lastmod>${lm}</lastmod><changefreq>${f}</changefreq><priority>${pr}</priority></url>`;
-    const urls = [u("/", "daily", "1.0"), u("/shiny", "daily", "0.9"), u("/como-funciona", "monthly", "0.6"), u("/sobre", "monthly", "0.4"), u("/contato", "yearly", "0.3"), u("/privacidade", "yearly", "0.2"),
+    const urls = [u("/", "daily", "1.0"), u("/shiny", "daily", "0.9"), u("/guias", "weekly", "0.7"), ...GUIDES.map(g => u(`/guias/${g.slug}`, "weekly", "0.7")), u("/como-funciona", "monthly", "0.6"), u("/sobre", "monthly", "0.4"), u("/contato", "yearly", "0.3"), u("/privacidade", "yearly", "0.2"),
       ...ix.list.map(x => u(`/shiny/${x.slug}`, "daily", "0.8", (x.last || d).slice(0, 10)))];
     res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
   });
